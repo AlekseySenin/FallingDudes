@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 7007231648054118926}
   - component: {fileID: 6541721047835370654}
   - component: {fileID: 4559365954228393649}
+  - component: {fileID: 4559370404450729271}
   m_Layer: 0
   m_Name: Character
   m_TagString: Untagged
@@ -187,7 +188,7 @@ MonoBehaviour:
     CallbackFlags:
       Value: 0
   PhysicsBody:
-    IsEnabled: 1
+    IsEnabled: 0
     Config2D: 116
     Config3D: 58
     RotationFreeze: 0
@@ -355,3 +356,19 @@ MonoBehaviour:
   OnEntityDestroyed:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &4559370404450729271
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8426401163018919777}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d40818ad888adc3439499bab0a827f5b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Quantum.Unity::Quantum.QPrototypeCharacterController3D
+  Prototype:
+    Config:
+      Id:
+        Value: 706248274312388088

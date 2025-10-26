@@ -52,7 +52,7 @@ MonoBehaviour:
         RawValue: 65536
     Position:
       X:
-        RawValue: 0
+        RawValue: 609484
       Y:
         RawValue: 0
       Z:
@@ -96,7 +96,7 @@ MonoBehaviour:
         RawValue: 65536
     Position:
       X:
-        RawValue: 0
+        RawValue: 609484
       Y:
         RawValue: 112721
       Z:
@@ -140,7 +140,7 @@ MonoBehaviour:
         RawValue: 65536
     Position:
       X:
-        RawValue: 0
+        RawValue: 609484
       Y:
         RawValue: 112721
       Z:
@@ -184,7 +184,7 @@ MonoBehaviour:
         RawValue: 65536
     Position:
       X:
-        RawValue: -980418
+        RawValue: -370933
       Y:
         RawValue: 112721
       Z:
@@ -228,7 +228,7 @@ MonoBehaviour:
         RawValue: 65536
     Position:
       X:
-        RawValue: 965345
+        RawValue: 1574830
       Y:
         RawValue: 112721
       Z:
@@ -261,87 +261,184 @@ MonoBehaviour:
       IsTrigger: 0
       ColliderIndex: 4
       MutableMode: 0
-  MapEntities:
-  - Components:
-    - rid: 4329921200143728640
-    - rid: 4329921200143728641
-    - rid: 4329921200143728642
-    - rid: 4329921200143728643
-    - rid: 4329921200143728644
+  - Rotation:
+      X:
+        RawValue: 0
+      Y:
+        RawValue: 0
+      Z:
+        RawValue: 0
+      W:
+        RawValue: 65536
+    Position:
+      X:
+        RawValue: 466379
+      Y:
+        RawValue: 112721
+      Z:
+        RawValue: -398662
+    PhysicsMaterial:
+      Id:
+        Value: 0
+    ShapeType: 2
+    SphereRadius:
+      RawValue: 0
+    CapsuleRadius:
+      RawValue: 0
+    CapsuleHeight:
+      RawValue: 0
+    BoxExtents:
+      X:
+        RawValue: 95367
+      Y:
+        RawValue: 126075
+      Z:
+        RawValue: 777400
+    SmoothSphereMeshCollisions: 0
+    StaticData:
+      Name: Wall (4)
+      Tag: Untagged
+      Layer: 0
+      Asset:
+        Id:
+          Value: 0
+      IsTrigger: 0
+      ColliderIndex: 5
+      MutableMode: 0
+  - Rotation:
+      X:
+        RawValue: 0
+      Y:
+        RawValue: 0
+      Z:
+        RawValue: 0
+      W:
+        RawValue: 65536
+    Position:
+      X:
+        RawValue: 925131
+      Y:
+        RawValue: 112721
+      Z:
+        RawValue: 715449
+    PhysicsMaterial:
+      Id:
+        Value: 0
+    ShapeType: 2
+    SphereRadius:
+      RawValue: 0
+    CapsuleRadius:
+      RawValue: 0
+    CapsuleHeight:
+      RawValue: 0
+    BoxExtents:
+      X:
+        RawValue: 95367
+      Y:
+        RawValue: 126075
+      Z:
+        RawValue: 777400
+    SmoothSphereMeshCollisions: 0
+    StaticData:
+      Name: Wall (5)
+      Tag: Untagged
+      Layer: 0
+      Asset:
+        Id:
+          Value: 0
+      IsTrigger: 0
+      ColliderIndex: 6
+      MutableMode: 0
+  - Rotation:
+      X:
+        RawValue: 0
+      Y:
+        RawValue: 0
+      Z:
+        RawValue: 0
+      W:
+        RawValue: 65536
+    Position:
+      X:
+        RawValue: 1252811
+      Y:
+        RawValue: -45875
+      Z:
+        RawValue: -772217
+    PhysicsMaterial:
+      Id:
+        Value: 0
+    ShapeType: 2
+    SphereRadius:
+      RawValue: 0
+    CapsuleRadius:
+      RawValue: 0
+    CapsuleHeight:
+      RawValue: 0
+    BoxExtents:
+      X:
+        RawValue: 95367
+      Y:
+        RawValue: 126075
+      Z:
+        RawValue: 777400
+    SmoothSphereMeshCollisions: 0
+    StaticData:
+      Name: Wall (6)
+      Tag: Untagged
+      Layer: 0
+      Asset:
+        Id:
+          Value: 0
+      IsTrigger: 0
+      ColliderIndex: 7
+      MutableMode: 0
+  - Rotation:
+      X:
+        RawValue: 0
+      Y:
+        RawValue: 0
+      Z:
+        RawValue: 0
+      W:
+        RawValue: 65536
+    Position:
+      X:
+        RawValue: 1252811
+      Y:
+        RawValue: -18350
+      Z:
+        RawValue: 893052
+    PhysicsMaterial:
+      Id:
+        Value: 0
+    ShapeType: 2
+    SphereRadius:
+      RawValue: 0
+    CapsuleRadius:
+      RawValue: 0
+    CapsuleHeight:
+      RawValue: 0
+    BoxExtents:
+      X:
+        RawValue: 95367
+      Y:
+        RawValue: 126075
+      Z:
+        RawValue: 777400
+    SmoothSphereMeshCollisions: 0
+    StaticData:
+      Name: Wall (7)
+      Tag: Untagged
+      Layer: 0
+      Asset:
+        Id:
+          Value: 0
+      IsTrigger: 0
+      ColliderIndex: 8
+      MutableMode: 0
+  MapEntities: []
   SerializedTriangleDataUncompressedSize: 8
   references:
     version: 2
-    RefIds:
-    - rid: 4329921200143728640
-      type: {class: Transform3DPrototype, ns: Quantum.Prototypes, asm: Quantum.Engine}
-      data:
-        Position:
-          X:
-            RawValue: 0
-          Y:
-            RawValue: 209715
-          Z:
-            RawValue: 0
-        Rotation:
-          X:
-            RawValue: 0
-          Y:
-            RawValue: 0
-          Z:
-            RawValue: 0
-    - rid: 4329921200143728641
-      type: {class: PhysicsCollider3DPrototype, ns: Quantum.Prototypes, asm: Quantum.Engine}
-      data:
-        ShapeConfig:
-          ShapeType: 1
-          SphereRadius:
-            RawValue: 32768
-          CapsuleRadius:
-            RawValue: 32768
-          CapsuleHeight:
-            RawValue: 131072
-          PositionOffset:
-            X:
-              RawValue: 0
-            Y:
-              RawValue: 0
-            Z:
-              RawValue: 0
-          BoxExtents:
-            X:
-              RawValue: 32768
-            Y:
-              RawValue: 32768
-            Z:
-              RawValue: 32768
-          RotationOffset:
-            X:
-              RawValue: 0
-            Y:
-              RawValue: 0
-            Z:
-              RawValue: 0
-          UserTag: 0
-          IsPersistent: 1
-          CompoundShapes: []
-        Layer: 0
-        IsTrigger: 0
-        PhysicsMaterial:
-          Id:
-            Value: 4186395961396448857
-    - rid: 4329921200143728642
-      type: {class: PhysicsCallbacks3DPrototype, ns: Quantum.Prototypes, asm: Quantum.Engine}
-      data:
-        CallbackFlags:
-          Value: 0
-    - rid: 4329921200143728643
-      type: {class: CharacterController3DPrototype, ns: Quantum.Prototypes, asm: Quantum.Engine}
-      data:
-        Config:
-          Id:
-            Value: 706248274312388088
-    - rid: 4329921200143728644
-      type: {class: PlayerLinkPrototype, ns: Quantum.Prototypes, asm: Quantum.Simulation}
-      data:
-        Player:
-          _index: 0
+    RefIds: []

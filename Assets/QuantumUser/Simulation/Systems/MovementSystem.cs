@@ -6,6 +6,10 @@ namespace Quantum
     {
         public void OnPlayerAdded(Frame f, PlayerRef player, bool firstTime)
         {
+
+
+
+
             var runtimePlayer = f.GetPlayerData(player);
             var entety = f.Create(runtimePlayer.PlayerAvatar);
 
@@ -24,7 +28,22 @@ namespace Quantum
 
         public override void Update(Frame frame, ref Filter filter)
         {
-            filter.KCC->Move(frame, filter.Entity, FPVector3.Up);
+            var input = frame.GetPlayerInput(filter.Link->Player);
+
+
+            var direction = input->Direction;
+
+            if (direction.Magnitude > 1)
+            {
+                direction = direction.Normalized;
+            }
+
+            if (input->Jump.WasPressed)
+            {
+                filter.KCC->Jump(frame);
+            }
+
+            filter.KCC->Move(frame, filter.Entity, direction.XOY);
         }
 
         public struct Filter

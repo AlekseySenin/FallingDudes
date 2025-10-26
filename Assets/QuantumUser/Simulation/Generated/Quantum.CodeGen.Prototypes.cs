@@ -135,12 +135,16 @@ namespace Quantum.Prototypes {
     public Button Right;
     public Button Up;
     public Button Fire;
+    public FPVector2 Direction;
+    public Button Jump;
     partial void MaterializeUser(Frame frame, ref Quantum.Input result, in PrototypeMaterializationContext context);
     public void Materialize(Frame frame, ref Quantum.Input result, in PrototypeMaterializationContext context = default) {
         result.Left = this.Left;
         result.Right = this.Right;
         result.Up = this.Up;
         result.Fire = this.Fire;
+        result.Direction = this.Direction;
+        result.Jump = this.Jump;
         MaterializeUser(frame, ref result, in context);
     }
   }

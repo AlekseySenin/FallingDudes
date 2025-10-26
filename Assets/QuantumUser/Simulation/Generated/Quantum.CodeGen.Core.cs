@@ -55,6 +55,7 @@ namespace Quantum {
     Right = 1 << 1,
     Up = 1 << 2,
     Fire = 1 << 3,
+    Jump = 1 << 4,
   }
   public static unsafe partial class FlagsExtensions {
     public static Boolean IsFlagSet(this InputButtons self, InputButtons flag) {
@@ -515,16 +516,20 @@ namespace Quantum {
   }
   [StructLayout(LayoutKind.Explicit)]
   public unsafe partial struct Input {
-    public const Int32 SIZE = 48;
-    public const Int32 ALIGNMENT = 4;
-    [FieldOffset(12)]
-    public Button Left;
+    public const Int32 SIZE = 80;
+    public const Int32 ALIGNMENT = 8;
     [FieldOffset(24)]
-    public Button Right;
+    public Button Left;
     [FieldOffset(36)]
+    public Button Right;
+    [FieldOffset(48)]
     public Button Up;
     [FieldOffset(0)]
     public Button Fire;
+    [FieldOffset(64)]
+    public FPVector2 Direction;
+    [FieldOffset(12)]
+    public Button Jump;
     public override readonly Int32 GetHashCode() {
       unchecked { 
         var hash = 19249;
@@ -532,6 +537,8 @@ namespace Quantum {
         hash = hash * 31 + Right.GetHashCode();
         hash = hash * 31 + Up.GetHashCode();
         hash = hash * 31 + Fire.GetHashCode();
+        hash = hash * 31 + Direction.GetHashCode();
+        hash = hash * 31 + Jump.GetHashCode();
         return hash;
       }
     }
@@ -544,6 +551,7 @@ namespace Quantum {
         case InputButtons.Right: return Right.IsDown;
         case InputButtons.Up: return Up.IsDown;
         case InputButtons.Fire: return Fire.IsDown;
+        case InputButtons.Jump: return Jump.IsDown;
         default: return false;
       }
     }
@@ -553,22 +561,25 @@ namespace Quantum {
         case InputButtons.Right: return Right.WasPressed;
         case InputButtons.Up: return Up.WasPressed;
         case InputButtons.Fire: return Fire.WasPressed;
+        case InputButtons.Jump: return Jump.WasPressed;
         default: return false;
       }
     }
     static partial void SerializeCodeGen(void* ptr, FrameSerializer serializer) {
         var p = (Input*)ptr;
         Button.Serialize(&p->Fire, serializer);
+        Button.Serialize(&p->Jump, serializer);
         Button.Serialize(&p->Left, serializer);
         Button.Serialize(&p->Right, serializer);
         Button.Serialize(&p->Up, serializer);
+        FPVector2.Serialize(&p->Direction, serializer);
     }
   }
   [StructLayout(LayoutKind.Explicit)]
   public unsafe partial struct _globals_ {
-    public const Int32 SIZE = 912;
+    public const Int32 SIZE = 1104;
     public const Int32 ALIGNMENT = 8;
-    [FieldOffset(908)]
+    [FieldOffset(1100)]
     private fixed Byte _alignment_padding_[4];
     [FieldOffset(0)]
     public AssetRef<Map> Map;
@@ -590,16 +601,16 @@ namespace Quantum {
     public PhysicsSceneSettings PhysicsSettings;
     [FieldOffset(600)]
     public Int32 PlayerConnectedCount;
-    [FieldOffset(604)]
+    [FieldOffset(608)]
     [FramePrinter.FixedArrayAttribute(typeof(Input), 6)]
-    private fixed Byte _input_[288];
-    [FieldOffset(896)]
+    private fixed Byte _input_[480];
+    [FieldOffset(1088)]
     public BitSet6 PlayerLastConnectionState;
-    [FieldOffset(904)]
+    [FieldOffset(1096)]
     public Int32 AsteroidsWaveCount;
     public readonly FixedArray<Input> input {
       get {
-        fixed (byte* p = _input_) { return new FixedArray<Input>(p, 48, 6); }
+        fixed (byte* p = _input_) { return new FixedArray<Input>(p, 80, 6); }
       }
     }
     public override readonly Int32 GetHashCode() {
@@ -852,6 +863,8 @@ namespace Quantum {
       i->Right = i->Right.Update(this.Number, input.Right);
       i->Up = i->Up.Update(this.Number, input.Up);
       i->Fire = i->Fire.Update(this.Number, input.Fire);
+      i->Direction = input.Direction;
+      i->Jump = i->Jump.Update(this.Number, input.Jump);
     }
     public Input* GetPlayerInput(PlayerRef player) {
       if ((int)player >= (int)_globals->input.Length) { throw new System.ArgumentOutOfRangeException("player"); }

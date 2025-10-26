@@ -20976,9 +20976,9 @@ namespace Quantum.Editor {
         go.name = "QuantumStats";
       }
 
-      if (FindAnyObjectByType<QuantumDebugInput>() == null) {
+      if (FindAnyObjectByType<QuantumInput>() == null) {
         var debugInputGameObject = new GameObject("QuantumDebugInput");
-        debugInputGameObject.AddComponent<QuantumDebugInput>();
+        debugInputGameObject.AddComponent<QuantumInput>();
       }
 
       var mapAsset = ScriptableObject.CreateInstance<Quantum.Map>();
